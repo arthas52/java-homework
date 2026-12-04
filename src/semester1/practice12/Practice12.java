@@ -838,18 +838,13 @@ public class Practice12 {
     }
 
     public static void runFinalSummary() {
-        // 1. List -> Set із власними equals/hashCode
         List<ValidPoint2D> raw = List.of(new ValidPoint2D(1, 1), new ValidPoint2D(2, 2), new ValidPoint2D(1, 1), new ValidPoint2D(3, 3));
         Set<ValidPoint2D> unique = new LinkedHashSet<>(raw);
         System.out.println("1. Дедуплікація: " + raw.size() + " -> " + unique.size() + " " + unique);
-        // 2. Операції над множинами
         Set<ValidPoint2D> other = new HashSet<>(List.of(new ValidPoint2D(2, 2), new ValidPoint2D(9, 9)));
         System.out.println("2. Об'єднання: " + SetMathUtils.union(unique, other).size() + ", перетин: " + SetMathUtils.intersection(unique, other));
-        // 3. Iterator.remove() та власний Iterable
         List<Integer> numbers = new ArrayList<>();
-        for (int value : new ArithmeticProgression(1, 1, 10)) {
-            numbers.add((int) value);
-        }
+        for (double value : new ArithmeticProgression(1, 1, 10)) numbers.add((int) value);
         Iterator<Integer> it = numbers.iterator();
         while (it.hasNext()) {
             if (it.next() % 3 == 0) {
